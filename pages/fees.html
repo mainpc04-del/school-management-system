@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Fees</title>
+
+        <link rel="icon" type="image/x-icon" href="../assets/favicon.png" />
+        <link rel="stylesheet" href="../css/styles.css" />
+    </head>
+
+    <body>
+        <div class="dashboard-container">
+            <!-- SIDEBAR -->
+
+            <aside class="sidebar">
+                <div class="sidebar-logo">📚 SMS</div>
+
+                <ul class="sidebar-links">
+                    <li>
+                        <a href="./dashboard.html">📊 Dashboard</a>
+                    </li>
+
+                    <li>
+                        <a href="./teachers.html">👩‍🏫 Teachers</a>
+                    </li>
+
+                    <li>
+                        <a href="./classes.html">🏫 Classes</a>
+                    </li>
+
+                    <li>
+                        <a href="./students.html">👨‍🎓 Students</a>
+                    </li>
+
+                    <li>
+                        <a href="./attendance.html">📅 Attendance</a>
+                    </li>
+
+                    <li>
+                        <a href="./results.html">📝 Results</a>
+                    </li>
+
+                    <li class="active">
+                        <a href="./fees.html">💰 Fees</a>
+                    </li>
+
+                    <li>
+                        <a href="./settings.html">⚙️ Settings</a>
+                    </li>
+
+                    <li>
+                        <a href="../index.html" class="logout-btn">🚪 Logout</a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+
+            <main class="main-content">
+                <!-- HEADER -->
+
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <h1>Fees Management</h1>
+                        <p>Manage class fee collections</p>
+                    </div>
+
+                    <div class="topbar-right">
+                        <div class="info-badge">Fees Module</div>
+
+                        <div class="profile">
+                            <div class="profile-image">A</div>
+                            <span>Admin</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- PAGE CONTENT -->
+
+                <section class="page-content">
+                    <!-- STATS -->
+
+                    <section class="stats-grid">
+                        <div class="stat-card revenue">
+                            <h3>Total Revenue</h3>
+                            <h2>$24,500</h2>
+                        </div>
+
+                        <div class="stat-card pending">
+                            <h3>Pending Fees</h3>
+                            <h2>$3,200</h2>
+                        </div>
+
+                        <div class="stat-card paid">
+                            <h3>Paid Students</h3>
+                            <h2>180</h2>
+                        </div>
+
+                        <div class="stat-card unpaid">
+                            <h3>Unpaid Students</h3>
+                            <h2>22</h2>
+                        </div>
+                    </section>
+
+                    <!-- CLASSES -->
+
+                    <div class="section-title">
+                        <h2>Class Fee Collection</h2>
+                    </div>
+
+                    <section class="classes-grid">
+                        <div class="class-card">
+                            <div class="class-header">
+                                <h3>10th Grade - A</h3>
+                                <span>45 Students</span>
+                            </div>
+
+                            <p>👨‍🏫 Teacher: Mr. Ahmad</p>
+
+                            <button
+                                class="collect-btn"
+                                onclick="
+                                    openModal('feesModal', '10th Grade - A')
+                                "
+                            >
+                                Collect Fees
+                            </button>
+                        </div>
+
+                        <div class="class-card">
+                            <div class="class-header">
+                                <h3>9th Grade - B</h3>
+                                <span>38 Students</span>
+                            </div>
+
+                            <p>👩‍🏫 Teacher: Ms. Sara</p>
+
+                            <button
+                                class="collect-btn"
+                                onclick="
+                                    openModal('feesModal', '9th Grade - B')
+                                "
+                            >
+                                Collect Fees
+                            </button>
+                        </div>
+
+                        <div class="class-card">
+                            <div class="class-header">
+                                <h3>8th Grade - A</h3>
+                                <span>41 Students</span>
+                            </div>
+
+                            <p>👨‍🏫 Teacher: Mr. Ali</p>
+
+                            <button
+                                class="collect-btn"
+                                onclick="
+                                    openModal('feesModal', '8th Grade - A')
+                                "
+                            >
+                                Collect Fees
+                            </button>
+                        </div>
+                    </section>
+                </section>
+            </main>
+        </div>
+
+        <!-- MODAL -->
+
+        <div class="modal-overlay" id="feesModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 id="classTitle">Collect Fees</h2>
+
+                    <button class="close-btn" onclick="closeModal('feesModal')">
+                        ✕
+                    </button>
+                </div>
+
+                <form class="modal-form">
+                    <div class="form-group">
+                        <label>Student</label>
+
+                        <select>
+                            <option>Select Student</option>
+                            <option>Ahmad Khan</option>
+                            <option>Ali Ahmad</option>
+                            <option>Fatima Noor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fee Amount</label>
+
+                        <input type="number" placeholder="Enter fee amount" />
+                    </div>
+
+                    <button type="button" class="save-btn">Save Payment</button>
+                </form>
+            </div>
+        </div>
+
+        <script src="../scirpts/modals.js"></script>
+    </body>
+</html>

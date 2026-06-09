@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Attendance</title>
+
+        <link rel="icon" type="image/x-icon" href="../assets/favicon.png" />
+        <link rel="stylesheet" href="../css/styles.css" />
+    </head>
+
+    <body>
+        <div class="dashboard-container">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <div class="sidebar-logo">📚 SMS</div>
+
+                <ul class="sidebar-links">
+                    <li><a href="./dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="./teachers.html">👩‍🏫 Teachers</a></li>
+                    <li><a href="./classes.html">🏫 Classes</a></li>
+                    <li><a href="./students.html">👨‍🎓 Students</a></li>
+                    <li class="active">
+                        <a href="./attendance.html">📅 Attendance</a>
+                    </li>
+                    <li><a href="./results.html">📝 Results</a></li>
+                    <li><a href="./fees.html">💰 Fees</a></li>
+                    <li><a href="./settings.html">⚙️ Settings</a></li>
+                    <li>
+                        <a href="../index.html" class="logout-btn">🚪 Logout</a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- MAIN -->
+            <main class="main-content">
+                <!-- TOPBAR -->
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <h1>Attendance</h1>
+                        <p>Take attendance by class</p>
+                    </div>
+
+                    <div class="topbar-right">
+                        <div class="info-badge">Attendance Module</div>
+
+                        <div class="profile">
+                            <div class="profile-image">A</div>
+                            <span>Admin</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- CONTENT -->
+                <section class="page-content">
+                    <h2 class="section-title">Assigned Classes</h2>
+
+                    <!-- CLASS CARDS -->
+                    <section class="classes-grid">
+                        <div class="class-card">
+                            <div class="class-header">
+                                <h3>10th Grade - A</h3>
+                                <span>45 Students</span>
+                            </div>
+
+                            <p>👨‍🏫 Teacher: Mr. Ahmad</p>
+
+                            <button
+                                class="collect-btn"
+                                onclick="
+                                    openModal(
+                                        'attendanceModal',
+                                        '10th Grade - A',
+                                    )
+                                "
+                            >
+                                Take Attendance
+                            </button>
+                        </div>
+
+                        <div class="class-card">
+                            <div class="class-header">
+                                <h3>9th Grade - B</h3>
+                                <span>38 Students</span>
+                            </div>
+
+                            <p>👩‍🏫 Teacher: Ms. Sara</p>
+
+                            <button
+                                class="collect-btn"
+                                onclick="
+                                    openModal(
+                                        'attendanceModal',
+                                        '9th Grade - B',
+                                    )
+                                "
+                            >
+                                Take Attendance
+                            </button>
+                        </div>
+
+                        <div class="class-card">
+                            <div class="class-header">
+                                <h3>8th Grade - A</h3>
+                                <span>41 Students</span>
+                            </div>
+
+                            <p>👨‍🏫 Teacher: Mr. Ali</p>
+
+                            <button
+                                class="collect-btn"
+                                onclick="
+                                    openModal(
+                                        'attendanceModal',
+                                        '8th Grade - A',
+                                    )
+                                "
+                            >
+                                Take Attendance
+                            </button>
+                        </div>
+                    </section>
+                </section>
+            </main>
+        </div>
+
+        <!-- ================= MODAL ================= -->
+        <div class="modal-overlay" id="attendanceModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 id="classTitle">Take Attendance</h2>
+                    <button
+                        class="close-btn"
+                        onclick="closeModal('attendanceModal')"
+                    >
+                        ✕
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- STUDENT LIST -->
+                    <div class="student-list">
+                        <!-- Student 1 -->
+                        <div class="student-card">
+                            <div class="student-info">
+                                <div class="info-row">
+                                    <span class="info-label">Name:</span>
+                                    <span class="info-value">Ahmad Khan</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Father Name:</span>
+                                    <span class="info-value">Khan Ahmad</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Gender:</span>
+                                    <span class="info-value">Male</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label"
+                                        >Total School Days:</span
+                                    >
+                                    <span class="info-value">120</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label"
+                                        >Total Present Days:</span
+                                    >
+                                    <span class="info-value">95</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label"
+                                        >Total Absent Days:</span
+                                    >
+                                    <span class="info-value">25</span>
+                                </div>
+                            </div>
+                            <div class="attendance-section">
+                                <span class="attendance-label"
+                                    >Today's Attendance:</span
+                                >
+                                <div class="attendance-options">
+                                    <label class="option present">
+                                        <input
+                                            type="radio"
+                                            name="student_1"
+                                            value="present"
+                                            checked
+                                        />
+                                        Present
+                                    </label>
+                                    <label class="option absent">
+                                        <input
+                                            type="radio"
+                                            name="student_1"
+                                            value="absent"
+                                        />
+                                        Absent
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Student 2 -->
+                        <div class="student-card">
+                            <div class="student-info">
+                                <div class="info-row">
+                                    <span class="info-label">Name:</span>
+                                    <span class="info-value">Fatima Noor</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Father Name:</span>
+                                    <span class="info-value">Noor Ahmad</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Gender:</span>
+                                    <span class="info-value">Female</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label"
+                                        >Total School Days:</span
+                                    >
+                                    <span class="info-value">120</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label"
+                                        >Total Present Days:</span
+                                    >
+                                    <span class="info-value">98</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label"
+                                        >Total Absent Days:</span
+                                    >
+                                    <span class="info-value">22</span>
+                                </div>
+                            </div>
+                            <div class="attendance-section">
+                                <span class="attendance-label"
+                                    >Today's Attendance:</span
+                                >
+                                <div class="attendance-options">
+                                    <label class="option present">
+                                        <input
+                                            type="radio"
+                                            name="student_2"
+                                            value="present"
+                                            checked
+                                        />
+                                        Present
+                                    </label>
+                                    <label class="option absent">
+                                        <input
+                                            type="radio"
+                                            name="student_2"
+                                            value="absent"
+                                        />
+                                        Absent
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Student 3 -->
+                        <div class="student-card">
+                            <div class="student-info">
+                                <div class="info-row">
+                                    <span class="info-label">Name:</span>
+                                    <span class="info-value">Ali Ahmad</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Father Name:</span>
+                                    <span class="info-value">Ahmad Ali</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Gender:</span>
+                                    <span class="info-value">Male</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label"
+                                        >Total School Days:</span
+                                    >
+                                    <span class="info-value">120</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label"
+                                        >Total Present Days:</span
+                                    >
+                                    <span class="info-value">87</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label"
+                                        >Total Absent Days:</span
+                                    >
+                                    <span class="info-value">33</span>
+                                </div>
+                            </div>
+                            <div class="attendance-section">
+                                <span class="attendance-label"
+                                    >Today's Attendance:</span
+                                >
+                                <div class="attendance-options">
+                                    <label class="option present">
+                                        <input
+                                            type="radio"
+                                            name="student_3"
+                                            value="present"
+                                            checked
+                                        />
+                                        Present
+                                    </label>
+                                    <label class="option absent">
+                                        <input
+                                            type="radio"
+                                            name="student_3"
+                                            value="absent"
+                                        />
+                                        Absent
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="save-btn">
+                        Save Attendance
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script src="../scirpts/modals.js"></script>
+    </body>
+</html>
